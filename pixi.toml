@@ -1,0 +1,20 @@
+[workspace]
+authors = ["Adam Kruger <adam@revelry-inc.com>", "Light of Baldr LLC"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "mojo-http"
+description = "Minimal pure-Mojo HTTP server. No external libraries — raw FFI sockets only."
+platforms = ["linux-aarch64", "linux-64"]
+version = "0.1.0"
+license = "Apache-2.0"
+
+[tasks]
+server = "mojo run src/server.mojo"
+build = "mojo build src/server.mojo -o build/server"
+test = "mojo test tests/"
+
+[dependencies]
+# Mojo 1.0.0b1 is the current stable beta (released 2026-05-07).
+# Pin to >= that beta; if the language is still moving fast we'll
+# tighten later. MAX is on the same release cadence as Mojo.
+mojo = ">=1.0.0b1"
+max = ">=26.2"
